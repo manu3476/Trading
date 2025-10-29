@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Advanced Trading Journal</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: #f6f9fc;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    color: #1f2937;
+  }
+  form {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section {
+    background: #2563eb;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    margin-top: 20px;
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+  button {
+    background: #2563eb;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+  }
+  button:hover { background: #1e40af; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    background: white;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+  }
+  th {
+    background: #2563eb;
+    color: white;
+  }
+  #summary {
+    background: white;
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .profit { color: green; font-weight: bold; }
+  .loss { color: red; font-weight: bold; }
+  .filters {
+    display: flex;
+    gap: 10px;
+    max-width: 1100px;
+    margin: 15px auto;
+  }
+  .filters input, .filters select {
+    flex: 1;
+  }
+</style>
+</head>
+<body>
+
+<h1>📊 Advanced Functional Trading Journal</h1>
+
+<form id="tradeForm">
+  <div class="section">Trade Details</div>
+  <label>Date:</label><input type="date" id="tradeDate" required>
+  <label>Symbol:</label><input type="text" id="symbol" placeholder="e.g. BANKNIFTY, AAPL, EURUSD" required>
+  <label>Trade Type:</label>
+  <select id="tradeType"><option>Buy</option><option>Sell</option></select>
+  <label>Entry Price:</label><input type="number" id="entryPrice" step="0.01" required>
+  <label>Exit Price:</label><input type="number" id="exitPrice" step="0.01" required>
+  <label>Quantity:</label><input type="number" id="quantity" required>
+  <label>Stop Loss:</label><input type="number" id="stopLoss" step="0.01">
+  <label>Target:</label><input type="number" id="target" step="0.01">
+
+  <div class="section">Technical Details</div>
+  <label>Setup / Strategy:</label><input type="text" id="setupType" placeholder="Breakout, Pullback, Reversal..." />
+  <label>Indicators Used:</label><input type="text" id="indicators" placeholder="RSI, EMA20, MACD, Volume..." />
+  <label>Timeframe:</label>
+  <select id="timeframe">
+    <option>1 min</option><option>5 min</option><option>15 min</option>
+    <option>1 hr</option><option>Daily</option>
+  </select>
+  <label>Market Condition:</label><input type="text" id="marketCondition" placeholder="Trending, Ranging, Volatile..." />
+  <label>Reason for Entry:</label><textarea id="entryReason" rows="2" placeholder="Why you took this trade..."></textarea>
+
+  <div class="section">Emotional / Psychological Details</div>
+  <label>Pre-Trade Emotion:</label>
+  <select id="preEmotion">
+    <option>Calm</option><option>Excited</option><option>Anxious</option><option>Overconfident</option><option>Fearful</option>
+  </select>
+  <label>During-Trade Emotion:</label>
+  <select id="duringEmotion">
+    <option>Focused</option><option>Anxious</option><option>Impatient</option><option>Calm</option>
+  </select>
+  <label>Post-Trade Emotion:</label>
+  <select id="postEmotion">
+    <option>Happy</option><option>Regret</option><option>Neutral</option><option>Frustrated</option>
+  </select>
+  <label>Lessons Learned / Notes:</label>
+  <textarea id="notes" rows="3" placeholder="What did you learn from this trade?"></textarea>
+
+  <button type="submit">Add Trade</button>
+</form>
+
+<div class="filters">
+  <input type="text" id="filterSymbol" placeholder="Filter by Symbol...">
+  <input type="date" id="filterDate">
+  <select id="filterEmotion">
+    <option value="">All Emotions</option>
+    <option>Calm</option><option>Excited</option><option>Anxious</option><option>Regret</option>
+  </select>
+  <button id="clearFilter">Clear Filter</button>
+</div>
+
+<table id="journalTable">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Symbol</th>
+      <th>Type</th>
+      <th>Entry</th>
+      <th>Exit</th>
+      <th>Qty</th>
+      <th>P/L</th>
+      <th>Setup</th>
+      <th>Indicators</th>
+      <th>Pre</th>
+      <th>During</th>
+      <th>Post</th>
+      <th>Notes</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<div id="summary">
+  <h3>📈 Journal Summary</h3>
+  <p>Total Trades: <span id="totalTrades">0</span></p>
+  <p>Winning Trades: <span id="winCount">0</span></p>
+  <p>Losing Trades: <span id="lossCount">0</span></p>
+  <p>Total Profit/Loss: <span id="totalPL">0</span></p>
+</div>
+
+<script>
+  const form = document.getElementById("tradeForm");
+  const tbody = document.querySelector("#journalTable tbody");
+  const trades = JSON.parse(localStorage.getItem("trades") || "[]");
+
+  function saveTrades() {
+    localStorage.setItem("trades", JSON.stringify(trades));
+  }
+
+  function calcSummary(list) {
+    let total = list.length;
+    let wins = list.filter(t => t.pl > 0).length;
+    let losses = list.filter(t => t.pl < 0).length;
+    let totalPL = list.reduce((a, b) => a + b.pl, 0);
+    document.getElementById("totalTrades").textContent = total;
+    document.getElementById("winCount").textContent = wins;
+    document.getElementById("lossCount").textContent = losses;
+    document.getElementById("totalPL").textContent = totalPL.toFixed(2);
+    document.getElementById("totalPL").style.color = totalPL >= 0 ? "green" : "red";
+  }
+
+  function render(filterSym = "", filterDate = "", filterEmotion = "") {
+    tbody.innerHTML = "";
+    let filtered = trades.filter(t =>
+      (!filterSym || t.symbol.toLowerCase().includes(filterSym.toLowerCase())) &&
+      (!filterDate || t.date === filterDate) &&
+      (!filterEmotion || t.postEmotion === filterEmotion)
+    );
+
+    filtered.forEach((t, i) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${t.date}</td>
+        <td>${t.symbol}</td>
+        <td>${t.type}</td>
+        <td>${t.entry}</td>
+        <td>${t.exit}</td>
+        <td>${t.qty}</td>
+        <td class="${t.pl >= 0 ? 'profit' : 'loss'}">${t.pl.toFixed(2)}</td>
+        <td>${t.setup}</td>
+        <td>${t.indicators}</td>
+        <td>${t.preEmotion}</td>
+        <td>${t.duringEmotion}</td>
+        <td>${t.postEmotion}</td>
+        <td>${t.notes}</td>
+        <td><button onclick="deleteTrade(${i})">❌</button></td>
+      `;
+      tbody.appendChild(row);
+    });
+    calcSummary(filtered);
+  }
+
+  function deleteTrade(i) {
+    trades.splice(i, 1);
+    saveTrades();
+    render();
+  }
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const t = {
+      date: tradeDate.value,
+      symbol: symbol.value.toUpperCase(),
+      type: tradeType.value,
+      entry: parseFloat(entryPrice.value),
+      exit: parseFloat(exitPrice.value),
+      qty: parseFloat(quantity.value),
+      stopLoss: parseFloat(stopLoss.value),
+      target: parseFloat(target.value),
+      setup: setupType.value,
+      indicators: indicators.value,
+      timeframe: timeframe.value,
+      marketCondition: marketCondition.value,
+      entryReason: entryReason.value,
+      preEmotion: preEmotion.value,
+      duringEmotion: duringEmotion.value,
+      postEmotion: postEmotion.value,
+      notes: notes.value,
+    };
+    t.pl = (t.exit - t.entry) * t.qty * (t.type === "Buy" ? 1 : -1);
+    trades.push(t);
+    saveTrades();
+    render();
+    form.reset();
+  });
+
+  document.getElementById("filterSymbol").addEventListener("input", e => {
+    render(e.target.value, document.getElementById("filterDate").value, document.getElementById("filterEmotion").value);
+  });
+
+  document.getElementById("filterDate").addEventListener("change", e => {
+    render(document.getElementById("filterSymbol").value, e.target.value, document.getElementById("filterEmotion").value);
+  });
+
+  document.getElementById("filterEmotion").addEventListener("change", e => {
+    render(document.getElementById("filterSymbol").value, document.getElementById("filterDate").value, e.target.value);
+  });
+
+  document.getElementById("clearFilter").addEventListener("click", () => {
+    document.getElementById("filterSymbol").value = "";
+    document.getElementById("filterDate").value = "";
+    document.getElementById("filterEmotion").value = "";
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
